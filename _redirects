@@ -1,0 +1,9 @@
+# Typo-safe redirect
+/invitetemple1 /invitetemplate1 301
+/invitetemple2 /invitetemplate2 301
+/invitetemple3 /invitetemplate3 301
+
+# Once Sejal picks a favorite invite template, uncomment ONE line below to make it the homepage:
+# / /invitetemplate1/index.html 200
+# / /invitetemplate2/index.html 200
+# / /invitetemplate3/index.html 200

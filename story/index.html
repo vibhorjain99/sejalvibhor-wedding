@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Our Story — Sejal & Vibhor</title>
+  <meta name="description" content="From first conversations to forever — Sejal & Vibhor's story and gallery." />
+  <meta property="og:title" content="Our Story — Sejal & Vibhor" />
+  <meta property="og:description" content="From first conversations to forever — Sejal & Vibhor's story and gallery." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://sejalvibhor.in/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/assets/common.css" />
+  <script src="/assets/site-config.js"></script>
+  <script src="/assets/common.js" defer></script>
+  <style>
+      .timeline { border-left: 2px solid var(--gold); padding-left: 24px; margin: 28px 0 42px; }
+      .tl-item { position: relative; margin-bottom: 26px; }
+      .tl-item::before {
+        content: ""; position: absolute; left: -31px; top: 6px;
+        width: 12px; height: 12px; border-radius: 50%; background: var(--maroon); border: 2px solid var(--gold);
+      }
+      .gallery-slot {
+        aspect-ratio: 4/5; border-radius: 16px; border: 1.5px dashed var(--gold);
+        background: linear-gradient(135deg, #F5EEE4, #EDE1D0);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        color: var(--muted); text-align: center; padding: 18px; font-size: 0.86rem;
+      }
+      .qa-card { cursor: pointer; transition: border-color 0.2s; }
+      .qa-card:hover { border-color: var(--maroon); }
+      .qa-ans { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); color: var(--maroon); font-weight: 500; }
+      .qa-card.revealed .qa-ans { display: block; }
+    </style>
+</head>
+<body class="has-dock">
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="brand-mark">Sejal &amp; Vibhor</a>
+    <nav class="desktop-nav"><a href="/" class="">Home</a>
+<a href="/savethedate" class="">Save the Date</a>
+<a href="/events" class="">Events</a>
+<a href="/rsvp" class="">RSVP</a>
+<a href="/travel" class="">Travel</a>
+<a href="/story" class="active">Story</a>
+<a href="/photos" class="">Photos</a></nav>
+  </div>
+</header>
+<nav class="mobile-dock" aria-label="Quick navigation"><a href="/" class=""><span class="ico">✨</span>Hub</a>
+<a href="/events" class=""><span class="ico">🎉</span>Events</a>
+<a href="/rsvp" class=""><span class="ico">💌</span>RSVP</a>
+<a href="/travel" class=""><span class="ico">✈️</span>Travel</a>
+<a href="/photos" class=""><span class="ico">📸</span>Photos</a></nav>
+
+  <main class="container" style="max-width:860px; padding-top:40px; padding-bottom:44px;">
+    <div style="text-align:center;">
+      <span class="eyebrow">#SeViKaSafar</span>
+      <h1 style="font-size:clamp(2.4rem, 6vw, 3.6rem); color:var(--maroon);">Our Story</h1>
+      <p style="color:var(--muted);">A quick rewind before our biggest chapter begins.</p>
+    </div>
+
+    <div id="storyTimeline" class="timeline"></div>
+
+    <h2 style="font-size:2rem; color:var(--maroon); margin-bottom:6px; text-align:center;">Quick Couple Q&amp;A</h2>
+    <p style="text-align:center; color:var(--muted); font-size:0.88rem; margin-bottom:18px;">Tap any card to reveal the truth</p>
+    <div id="qaGrid" class="grid-3" style="margin-bottom:46px;"></div>
+
+    <h2 style="font-size:2rem; color:var(--maroon); margin-bottom:16px; text-align:center;">Pre-Wedding Gallery</h2>
+    <div class="grid-3">
+      <div class="gallery-slot">📷<br><strong>Photo 1</strong><br>Replace with your photo in <code>/assets/</code></div>
+      <div class="gallery-slot">📷<br><strong>Photo 2</strong><br>Replace with your photo in <code>/assets/</code></div>
+      <div class="gallery-slot">📷<br><strong>Photo 3</strong><br>Replace with your photo in <code>/assets/</code></div>
+    </div>
+  </main>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const tl = document.getElementById('storyTimeline');
+      (window.WEDDING_CONFIG.story || []).forEach(s => {
+        tl.innerHTML += `
+          <div class="tl-item card">
+            <span class="pill">${s.year}</span>
+            <h3 style="font-size:1.55rem; color:var(--maroon); margin:8px 0 4px;">${s.title}</h3>
+            <p style="font-size:0.94rem; color:var(--muted);">${s.text}</p>
+          </div>`;
+      });
+
+      const qa = document.getElementById('qaGrid');
+      (window.WEDDING_CONFIG.qa || []).forEach(item => {
+        qa.innerHTML += `
+          <div class="card qa-card" onclick="this.classList.toggle('revealed')">
+            <div style="font-size:0.75rem; color:var(--gold); font-weight:700; text-transform:uppercase;">Tap to reveal</div>
+            <h3 style="font-size:1.25rem; margin-top:6px;">${item.q}</h3>
+            <div class="qa-ans">${item.a}</div>
+          </div>`;
+      });
+    });
+  </script>
+</body>
+</html>

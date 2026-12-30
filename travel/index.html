@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Travel, Stay & Contacts — Sejal & Vibhor</title>
+  <meta name="description" content="Getting to the venue, hotel recommendations, weather tips, and coordinator contacts." />
+  <meta property="og:title" content="Travel, Stay & Contacts — Sejal & Vibhor" />
+  <meta property="og:description" content="Getting to the venue, hotel recommendations, weather tips, and coordinator contacts." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://sejalvibhor.in/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/assets/common.css" />
+  <script src="/assets/site-config.js"></script>
+  <script src="/assets/common.js" defer></script>
+  
+</head>
+<body class="has-dock">
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="brand-mark">Sejal &amp; Vibhor</a>
+    <nav class="desktop-nav"><a href="/" class="">Home</a>
+<a href="/savethedate" class="">Save the Date</a>
+<a href="/events" class="">Events</a>
+<a href="/rsvp" class="">RSVP</a>
+<a href="/travel" class="active">Travel</a>
+<a href="/story" class="">Story</a>
+<a href="/photos" class="">Photos</a></nav>
+  </div>
+</header>
+<nav class="mobile-dock" aria-label="Quick navigation"><a href="/" class=""><span class="ico">✨</span>Hub</a>
+<a href="/events" class=""><span class="ico">🎉</span>Events</a>
+<a href="/rsvp" class=""><span class="ico">💌</span>RSVP</a>
+<a href="/travel" class="active"><span class="ico">✈️</span>Travel</a>
+<a href="/photos" class=""><span class="ico">📸</span>Photos</a></nav>
+
+  <main class="container" style="padding-top:40px; padding-bottom:40px;">
+    <div style="text-align:center; margin-bottom:32px;">
+      <span class="eyebrow">Guest Logistics</span>
+      <h1 style="font-size:clamp(2.4rem, 6vw, 3.5rem); color:var(--maroon);">Travel, Stay &amp; Contacts</h1>
+      <p style="color:var(--muted);">Everything to make your journey smooth and stress-free.</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:28px;">
+      <div class="card">
+        <div style="font-size:1.8rem;">✈️</div>
+        <h3 style="font-size:1.4rem; color:var(--maroon); margin:8px 0;">By Air</h3>
+        <p style="font-size:0.9rem; color:var(--muted);" data-bind="travel.airportInfo"></p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.8rem;">🚆</div>
+        <h3 style="font-size:1.4rem; color:var(--maroon); margin:8px 0;">By Rail</h3>
+        <p style="font-size:0.9rem; color:var(--muted);" data-bind="travel.railInfo"></p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.8rem;">🌤️</div>
+        <h3 style="font-size:1.4rem; color:var(--maroon); margin:8px 0;">Weather &amp; Packing</h3>
+        <p style="font-size:0.9rem; color:var(--muted);" data-bind="travel.weatherNote"></p>
+      </div>
+    </div>
+
+    <h2 style="font-size:2rem; color:var(--maroon); margin-bottom:14px;">Recommended Stays</h2>
+    <div id="hotelList" class="grid-2" style="margin-bottom:34px;"></div>
+
+    <h2 style="font-size:2rem; color:var(--maroon); margin-bottom:8px;">Wedding Day Points of Contact</h2>
+    <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px;">Have a question on arrival or venue directions? Reach our coordinators directly (so the bride &amp; groom don't miss their Baraat!).</p>
+    <div id="coordList" class="grid-2"></div>
+  </main>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const t = window.WEDDING_CONFIG.travel || {};
+      const hBox = document.getElementById('hotelList');
+      (t.hotels || []).forEach(h => {
+        hBox.innerHTML += `
+          <div class="card">
+            <h3 style="font-size:1.45rem; color:var(--maroon);">${h.name}</h3>
+            <p style="font-size:0.85rem; font-weight:600; color:var(--gold); margin:4px 0 8px;">${h.distance}</p>
+            <p style="font-size:0.9rem; color:var(--muted); margin-bottom:16px;">${h.note}</p>
+            <a href="${h.mapUrl}" target="_blank" rel="noopener" class="btn btn-outline">📍 View on Google Maps</a>
+          </div>`;
+      });
+
+      const cBox = document.getElementById('coordList');
+      (t.coordinators || []).forEach(c => {
+        const cleanPhone = c.phone.replace(/[^0-9]/g, '');
+        cBox.innerHTML += `
+          <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+              <h3 style="font-size:1.35rem; color:var(--maroon);">${c.name}</h3>
+              <p style="font-size:0.85rem; color:var(--muted);">${c.role}</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <a href="tel:${c.phone}" class="btn btn-outline" style="padding:8px 14px; font-size:0.82rem;">📞 Call</a>
+              <a href="https://wa.me/${cleanPhone}" target="_blank" rel="noopener" class="btn btn-primary" style="padding:8px 14px; font-size:0.82rem;">WhatsApp</a>
+            </div>
+          </div>`;
+      });
+    });
+  </script>
+</body>
+</html>

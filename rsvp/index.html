@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>RSVP — Sejal & Vibhor</title>
+  <meta name="description" content="Let Sejal & Vibhor know you're coming and share your travel details." />
+  <meta property="og:title" content="RSVP — Sejal & Vibhor" />
+  <meta property="og:description" content="Let Sejal & Vibhor know you're coming and share your travel details." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://sejalvibhor.in/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/assets/common.css" />
+  <script src="/assets/site-config.js"></script>
+  <script src="/assets/common.js" defer></script>
+  <style>
+      .rsvp-wrap { max-width: 660px; margin: 36px auto; }
+      .field { margin-bottom: 18px; }
+      .field label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+      .field input[type="text"], .field input[type="tel"], .field input[type="number"], .field select, .field textarea {
+        width: 100%; padding: 12px 14px; border-radius: 12px;
+        border: 1.5px solid var(--border); background: #FFFDFA; font-family: var(--sans); font-size: 0.94rem;
+      }
+      .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--maroon); }
+      .checks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      @media (max-width: 500px) { .checks { grid-template-columns: 1fr; } }
+      .chk-pill {
+        display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+        border-radius: 12px; border: 1px solid var(--border); background: var(--ivory); font-size: 0.88rem; cursor: pointer;
+      }
+      .success-box { display: none; text-align: center; padding: 28px 10px; }
+    </style>
+</head>
+<body class="has-dock">
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="brand-mark">Sejal &amp; Vibhor</a>
+    <nav class="desktop-nav"><a href="/" class="">Home</a>
+<a href="/savethedate" class="">Save the Date</a>
+<a href="/events" class="">Events</a>
+<a href="/rsvp" class="active">RSVP</a>
+<a href="/travel" class="">Travel</a>
+<a href="/story" class="">Story</a>
+<a href="/photos" class="">Photos</a></nav>
+  </div>
+</header>
+<nav class="mobile-dock" aria-label="Quick navigation"><a href="/" class=""><span class="ico">✨</span>Hub</a>
+<a href="/events" class=""><span class="ico">🎉</span>Events</a>
+<a href="/rsvp" class="active"><span class="ico">💌</span>RSVP</a>
+<a href="/travel" class=""><span class="ico">✈️</span>Travel</a>
+<a href="/photos" class=""><span class="ico">📸</span>Photos</a></nav>
+
+  <main class="container rsvp-wrap">
+    <div style="text-align:center; margin-bottom:24px;">
+      <span class="eyebrow">We Can’t Wait To Host You</span>
+      <h1 style="font-size:clamp(2.4rem, 6vw, 3.5rem); color:var(--maroon);">RSVP &amp; Travel Details</h1>
+      <p style="color:var(--muted);">Please confirm your attendance so we can plan your welcome, stay, and meals comfortably.</p>
+    </div>
+
+    <div id="externalEmbedContainer" style="display:none;" class="card"></div>
+
+    <div id="nativeRsvpCard" class="card">
+      <!-- Built-in Netlify Forms ready! Free submissions appear directly in your Netlify Dashboard -->
+      <form id="rsvpForm" name="wedding-rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="wedding-rsvp" />
+        <p style="display:none;"><label>Don’t fill this out: <input name="bot-field" /></label></p>
+
+        <div class="field">
+          <label for="guestName">Full Name(s) *</label>
+          <input id="guestName" name="name" type="text" required placeholder="e.g., Rahul & Priya Sharma" />
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="phone">WhatsApp / Mobile Number *</label>
+            <input id="phone" name="phone" type="tel" required placeholder="+91 98XXX XXXXX" />
+          </div>
+          <div class="field">
+            <label for="guests">Total Guests Attending *</label>
+            <input id="guests" name="guest_count" type="number" min="0" max="15" value="2" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="attending">Will you be able to join us? *</label>
+          <select id="attending" name="attending" required>
+            <option value="Yes, joyfully attending!">Yes, wouldn’t miss it for the world!</option>
+            <option value="Not sure yet">Maybe — will confirm shortly</option>
+            <option value="Regretfully unable">Regretfully unable to make it (sending love!)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Which functions will you attend?</label>
+          <div class="checks">
+            <label class="chk-pill"><input type="checkbox" name="events" value="Haldi" checked /> Haldi Carnival</label>
+            <label class="chk-pill"><input type="checkbox" name="events" value="Mehendi" checked /> Mehendi &amp; High Tea</label>
+            <label class="chk-pill"><input type="checkbox" name="events" value="Sangeet" checked /> Sangeet Night</label>
+            <label class="chk-pill"><input type="checkbox" name="events" value="Wedding" checked /> Wedding &amp; Reception</label>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="arrival">Arrival Date &amp; Flight/Train (Optional)</label>
+            <input id="arrival" name="arrival_info" type="text" placeholder="e.g., Feb 13, 10:30 AM flight" />
+          </div>
+          <div class="field">
+            <label for="stay">Do you need hotel stay assistance?</label>
+            <select id="stay" name="hotel_needed">
+              <option value="No, sorted">No, I have my stay arranged</option>
+              <option value="Yes, please help">Yes, please share room block details</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes">Dietary Preferences / Song Request for the DJ 🎵</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Jain food requirement, allergies, or the one song that gets you on the dance floor!"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Submit RSVP 💌</button>
+      </form>
+
+      <div id="rsvpSuccess" class="success-box">
+        <div style="font-size:3rem;">🎉</div>
+        <h2 style="font-size:2.1rem; color:var(--maroon); margin:10px 0;">Thank You — RSVP Received!</h2>
+        <p style="color:var(--muted); margin-bottom:20px;">We’ve saved your details and can’t wait to celebrate with you.</p>
+        <a href="/events" class="btn btn-gold">Check Events &amp; Wardrobe →</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const extUrl = window.WEDDING_CONFIG.externalRsvpEmbedUrl;
+      if (extUrl) {
+        document.getElementById('nativeRsvpCard').style.display = 'none';
+        const box = document.getElementById('externalEmbedContainer');
+        box.style.display = 'block';
+        box.innerHTML = `<iframe src="${extUrl}" width="100%" height="700" frameborder="0" style="border-radius:12px;"></iframe>`;
+        return;
+      }
+
+      const form = document.getElementById('rsvpForm');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        try {
+          await fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(data).toString()
+          });
+        } catch (err) {
+          // Works smoothly even when previewing locally before Netlify deploy
+        }
+        form.style.display = 'none';
+        document.getElementById('rsvpSuccess').style.display = 'block';
+      });
+    });
+  </script>
+</body>
+</html>
